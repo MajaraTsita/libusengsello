@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Services we offer - Lesotho Travel</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header class="top">
+      <div class="container">
+      <a href="home.html" class="logo">Lesotho Travel</a>
+      <div class="links">
+        <nav class="navigation">
+        <ul>
+          <a href="Home.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="services.html">Services</a>
+          <a href="gallery.html">Gallery</a>
+          <a href="contact.html">Contact</a>
+        </ul>
+
+      <button id="darkBtn" class="btn btn-warning btn-sm ms 2">Dark Mode</button>
+    </div>
+  </div>
+</nav>
+</header>
+
+<main class="container-fluid mt-4 mb-5">
+<div class="row g-4">
+
+<div class="col-lg-6">
+<div class="my-box">
+<h2 class="text-center mb-3">Our Services & Prices</h2>
+
+<div class="table-responsive">
+<table class="table table-striped table-bordered table-hover">
+<thead>
+<tr>
+<th>Service</th>
+<th>Duration</th>
+<th>Price</th>
+<th>Action</th>
+</tr>
+</thead>
+
+<tbody>
+<tr class="dest-card">
+<td><strong>Guided Mountain Tour</strong><br><small>Maletsunyane, Katse Dam</small></td>
+<td>Full Day</td>
+<td class="price">M850</td>
+<td><a href="#booking" class="btn btn-sm btn-success">Book</a></td>
+</tr>
+
+<tr class="dest-card">
+<td><strong>Cultural Village Tour</strong><br><small>Village, weaving, dance</small></td>
+<td>Half Day</td>
+<td class="price">M450</td>
+<td><a href="#booking" class="btn btn-sm btn-success">Book</a></td>
+</tr>
+
+<tr class="dest-card">
+<td><strong>Accommodation Booking</strong><br><small>Hotels, lodges, homestays</small></td>
+<td>Per Night</td>
+<td class="price">From M350</td>
+<td><a href="#booking" class="btn btn-sm btn-success">Book</a></td>
+</tr>
+
+<tr class="dest-card">
+<td><strong>Transport & 4x4 Hire</strong><br><small>Airport, mountain 4x4</small></td>
+<td>Per Day</td>
+<td class="price">From M400</td>
+<td><a href="#booking" class="btn btn-sm btn-success">Book</a></td>
+</tr>
+
+<tr class="dest-card">
+<td><strong>Adventure - Abseiling</strong><br><small>204m Maletsunyane Falls</small></td>
+<td>3 Hours</td>
+<td class="price">M900</td>
+<td><a href="#booking" class="btn btn-sm btn-success">Book</a></td>
+</tr>
+
+<tr class="dest-card">
+<td><strong>Ski Trip - Afriski</strong><br><small>Transport + pass + gear</small></td>
+<td>Full Day</td>
+<td class="price">M1,800</td>
+<td><a href="#booking" class="btn btn-sm btn-success">Book</a></td>
+</tr>
+
+</tbody>
+</table>
+</div>
+</div>
+</div>
+
+<div class="col-lg-6">
+<div class="my-box" id="booking">
+<h3 class="text-center mb-1">Booking Form</h3>
+<p class="text-center">Fill out the details below to request your booking</p>
+<form onsubmit="return validateForm()">
+<label>Name</label>
+<input type="text" id="fullname" class="form-control mb-3" placeholder="Enter your full name" required>
+
+<label>Email</label>
+<input type="email" id="email" class="form-control mb-3" placeholder="you@example.com" required>
+
+<label>Phone</label>
+<input type="tel" class="form-control mb-3" placeholder="+266 5X XX XXXX" required>
+
+<label>Service</label>
+<select class="form-control mb-3" required>
+
+<option value="">Select a service</option>
+<option>Guided Mountain Tour</option>
+<option>Cultural Village Tour</option>
+<option>Accommodation Booking</option>
+<option>Transport & 4x4 Hire</option>
+<option>Adventure - Abseiling</option>
+<option>Ski Trip - Afriski</option>
+</select>
+
+<div class="row">
+<div class="col-6">
+
+<label>Date</label>
+<input type="date" class="form-control mb-3" required>
+</div>
+
+<div class="col-6">
+<label>Number of People</label>
+<input type="number" id="people" class="form-control mb-3" value="2" onkeyup="calculateCost()">
+</div>
+</div>
+
+<label>Service for Calculator</label>
+<select id="serviceType" class="form-control mb-3" onchange="calculateCost()">
+
+<option value="850">Guided Tour - M850</option>
+<option value="450">Cultural Tour - M450</option>
+<option value="900">Abseiling - M900</option>
+<option value="1800">Ski Trip - M1800</option>
+</select>
+
+<p id="total" class="price fs-5">Total: M1700</p>
+<button class="btn btn-success w-100 btn-lg">✓ Submit Booking</button>
+</form>
+</div>
+</div>
+</div>
+</main>
+
+<div class="site-footer">
+<footer>
+  <p>&copy; 2026 Lesotho Tourism</p>
+</footer>
+</div>
+
+<script>
+if(localStorage.getItem('dark')=== 'on'){
+    document.body.classList.add('dark-mode');
+  }
+
+  document.getElementById('darkBtn').onclick = function(){
+    document.body.classList.toggle('dark-mode');
+    if (document.body.classList.contains('dark-mode')) {
+      localStorage.setItem('dark','on');
+    }else{
+      localStorage.setItem('dark,off');
+    }
+  };
+</script>
+
+</body>
+</html>
